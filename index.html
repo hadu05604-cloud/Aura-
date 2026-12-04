@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURA મીટર 🔮 તારા Aura Points કેટલા?</title>
+<meta name="description" content="5 સવાલ, 1 સેકન્ડમાં તારા Aura Points ખબર પડી જશે. રિઝલ્ટ કાર્ડ ફ્રેન્ડ્સને મોકલ!">
+
+<!-- STEP A: AdSense મંજૂરી મળે પછી નીચેની લાઈનની આગળનું <!-- અને પાછળનું --> કાઢો અને ca-pub-XXXXXXXXXXXXXXXX ની જગ્યાએ તમારો ID મૂકો -->
+<!--
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+<style>
+  :root { --bg:#0b0618; --card:#170f2e; --text:#f3eeff; --neon:#b266ff; --neon2:#00e5ff; --muted:#9d90c4; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font-family:system-ui,"Noto Sans Gujarati",sans-serif; background:radial-gradient(circle at 50% 0%,#2a1060,var(--bg) 60%); color:var(--text); min-height:100vh; line-height:1.55; }
+  main { max-width:480px; margin:0 auto; padding:18px 14px 30px; }
+  h1 { text-align:center; font-size:2rem; margin:8px 0 2px; background:linear-gradient(90deg,var(--neon),var(--neon2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .card { background:var(--card); border:1px solid #3a2a70; border-radius:18px; padding:16px; margin-bottom:14px; box-shadow:0 0 22px rgba(178,102,255,.18); }
+  input { width:100%; padding:14px; font-size:1.05rem; border-radius:12px; border:1px solid #4b3a8a; background:#0e0820; color:var(--text); }
+  .btn { width:100%; margin-top:12px; padding:14px; font-size:1.05rem; font-weight:800; border:0; border-radius:12px; background:linear-gradient(90deg,var(--neon),var(--neon2)); color:#10062a; }
+  .btn.alt { background:#25d366; }
+  .opt { display:block; width:100%; text-align:left; margin-top:10px; padding:13px; font-size:1rem; border-radius:12px; border:1px solid #4b3a8a; background:#0e0820; color:var(--text); }
+  .opt:active { background:#2a1a5a; }
+  .bar { height:6px; background:#2a1a5a; border-radius:3px; margin-bottom:12px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--neon),var(--neon2)); transition:width .3s; }
+  .q { font-size:1.15rem; font-weight:700; }
+  canvas { width:100%; height:auto; border-radius:14px; display:block; }
+  .hide { display:none; }
+  .ad { min-height:90px; border:2px dashed #4b3a8a; border-radius:12px; text-align:center; color:var(--muted); padding:8px; font-size:.85rem; margin-bottom:14px; }
+  .aff a { display:block; padding:12px; margin-top:8px; border-radius:10px; background:#0e0820; color:var(--neon2); font-weight:600; text-decoration:none; }
+  footer { text-align:center; color:var(--muted); font-size:.75rem; padding:6px; }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>🔮 AURA મીટર</h1>
+  <div class="sub">5 સવાલ • તારા Aura Points કેટલા? 👀</div>
+
+  <div class="ad" id="ad1">
+    <!-- STEP B: AdSense મંજૂર થાય પછી અહીં તમારો ad કોડ મૂકો -->
+    જાહેરાત માટેની જગ્યા
+  </div>
+
+  <!-- સ્ક્રીન 1: નામ -->
+  <div class="card" id="s1">
+    <div class="q">પહેલાં તારું નામ લખ 👇</div>
+    <input id="nm" placeholder="તારું નામ" maxlength="20" style="margin-top:10px">
+    <button class="btn" onclick="start()">ચાલ શરૂ કરીએ 🚀</button>
+  </div>
+
+  <!-- સ્ક્રીન 2: સવાલો -->
+  <div class="card hide" id="s2">
+    <div class="bar"><i id="pb"></i></div>
+    <div class="q" id="qt"></div>
+    <div id="qo"></div>
+  </div>
+
+  <!-- સ્ક્રીન 3: રિઝલ્ટ -->
+  <div class="card hide" id="s3">
+    <canvas id="cv" width="1080" height="1350"></canvas>
+    <button class="btn" onclick="dl()">⬇️ કાર્ડ સેવ કર</button>
+    <button class="btn alt" onclick="wa()">📲 ફ્રેન્ડ્સને મોકલ & ચેલેન્જ કર</button>
+    <button class="btn" style="background:#2a1a5a;color:#fff" onclick="again()">🔁 ફરી ચેક કર</button>
+  </div>
+
+  <div class="ad" id="ad2">જાહેરાત માટેની જગ્યા</div>
+
+  <!-- તમારી પોતાની affiliate લિંક અહીં મૂકો -->
+  <div class="card aff">
+    <b>🔥 ટ્રેન્ડિંગ</b>
+    <a href="https://example.com/your-affiliate-link-1" target="_blank" rel="sponsored noopener">તમારી affiliate લિંક 1 (અહીં ફેરફાર કરો)</a>
+    <a href="https://example.com/your-affiliate-link-2" target="_blank" rel="sponsored noopener">તમારી affiliate લિંક 2 (અહીં ફેરફાર કરો)</a>
+  </div>
+
+  <footer>
+    <a href="about.html" style="color:#00e5ff">અમારા વિશે</a> •
+    <a href="privacy.html" style="color:#00e5ff">ગોપનીયતા નીતિ</a><br>
+    ફક્ત મજાક માટે 😄 આ કોઈ સાચી આગાહી નથી • © <span id="yr"></span>
+  </footer>
+</main>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // દરેક સવાલના જવાબ સાથે Aura પોઈન્ટ
+  var Q = [
+    ['સવારે આંખ ખુલે એટલે પહેલું શું કરે?', [['ફોન ખોલી રીલ્સ 📱', -2], ['ભગવાનને યાદ કરું 🙏', 4], ['ફરી સૂઈ જાઉં 😴', -1], ['પાણી પી કસરત 💪', 5]]],
+    ['ગ્રુપમાં મેસેજ આવ્યો, તું શું કરે?', [['તરત રિપ્લાય ⚡', 2], ['Seen કરી ભૂલી જાઉં 👻', -3], ['મીમ મોકલું 😂', 4], ['Mute કરી દઉં 🔕', 0]]],
+    ['ફ્રેન્ડ ઉદાસ છે તો?', [['કોલ કરી વાત કરું 📞', 5], ['મીમ મોકલી હસાવું 🤡', 3], ['"બધું સારું થઈ જશે" લખું 💬', 1], ['ધ્યાન જ ના જાય 🙈', -4]]],
+    ['પાર્ટીમાં તારી એન્ટ્રી કેવી?', [['બધા સાથે ગપ્પા 🗣️', 4], ['ખૂણામાં ફોન 📵', -2], ['ડાન્સ ફ્લોર પર 🕺', 5], ['ખાવાનું પહેલાં 🍛', 1]]],
+    ['એક્ઝામ/કામ ની છેલ્લી રાત?', [['પહેલેથી તૈયાર ✅', 5], ['આખી રાત જાગી ભણું ☕', 2], ['"કાલે જોઈશું" 😎', -2], ['ચિટ બનાવું 📝', -4]]]
+  ];
+
+  // Aura સ્તર
+  var T = [
+    [-99, 'બેટરી 1% 🪫', 'Aura ચાર્જિંગ પર મૂક ભાઈ! આજે થોડું સુધારી લે.'],
+    [3,   'સામાન્ય વાઈબ 🙂', 'ન ઘણું સારું, ન ખરાબ. થોડો Aura વધારવાની જરૂર છે.'],
+    [9,   'સોલિડ Aura 😎', 'તારી હાજરી જ કામ કરે છે. આમ જ ચાલુ રાખ!'],
+    [15,  'Aura કિંગ/ક્વીન 👑', 'ગ્રુપનો મેઈન કેરેક્ટર તું જ છે. સલામ!'],
+    [20,  'લેજન્ડરી 🔥', 'તારા Aura થી વાઈફાઈ પણ ફાસ્ટ ચાલે!']
+  ];
+
+  var name = '', i = 0, score = 0, aura = 0, tier = null;
+
+  function hash(s) { var h = 0; for (var k = 0; k < s.length; k++) h = (h * 31 + s.charCodeAt(k)) % 100000; return h; }
+  function $(id) { return document.getElementById(id); }
+
+  function start() {
+    name = $('nm').value.trim();
+    if (!name) { $('nm').focus(); return; }
+    i = 0; score = 0;
+    $('s1').classList.add('hide'); $('s2').classList.remove('hide');
+    ask();
+  }
+
+  function ask() {
+    $('pb').style.width = (i / Q.length * 100) + '%';
+    $('qt').textContent = (i + 1) + '/' + Q.length + '  ' + Q[i][0];
+    var box = $('qo'); box.innerHTML = '';
+    Q[i][1].forEach(function (o) {
+      var b = document.createElement('button');
+      b.className = 'opt'; b.textContent = o[0];
+      b.onclick = function () { score += o[1]; i++; i < Q.length ? ask() : finish(); };
+      box.appendChild(b);
+    });
+  }
+
+  function finish() {
+    tier = T[0];
+    T.forEach(function (t) { if (score >= t[0]) tier = t; });
+    aura = score * 1000 + (hash(name) % 900);
+    $('s2').classList.add('hide'); $('s3').classList.remove('hide');
+    draw();
+    $('s3').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function wrap(ctx, text, x, y, maxW, lh) {
+    var w = text.split(' '), line = '';
+    for (var k = 0; k < w.length; k++) {
+      var t = line + w[k] + ' ';
+      if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line.trim(), x, y); line = w[k] + ' '; y += lh; }
+      else line = t;
+    }
+    ctx.fillText(line.trim(), x, y);
+  }
+
+  function draw() {
+    var c = $('cv'), ctx = c.getContext('2d');
+    var g = ctx.createLinearGradient(0, 0, 1080, 1350);
+    g.addColorStop(0, '#2a1060'); g.addColorStop(1, '#0b0618');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1350);
+
+    ctx.strokeStyle = '#b266ff'; ctx.lineWidth = 10; ctx.strokeRect(40, 40, 1000, 1270);
+    ctx.textAlign = 'center';
+
+    ctx.fillStyle = '#00e5ff'; ctx.font = 'bold 56px "Noto Sans Gujarati", sans-serif';
+    ctx.fillText('🔮 AURA મીટર', 540, 140);
+
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 84px "Noto Sans Gujarati", sans-serif';
+    wrap(ctx, name, 540, 290, 900, 96);
+
+    ctx.fillStyle = '#9d90c4'; ctx.font = '48px "Noto Sans Gujarati", sans-serif';
+    ctx.fillText('ના Aura Points', 540, 380);
+
+    var gr = ctx.createLinearGradient(200, 0, 880, 0);
+    gr.addColorStop(0, '#b266ff'); gr.addColorStop(1, '#00e5ff');
+    ctx.fillStyle = gr; ctx.font = 'bold 230px sans-serif';
+    ctx.fillText((aura >= 0 ? '+' : '') + aura.toLocaleString('en-IN'), 540, 660);
+
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 76px "Noto Sans Gujarati", sans-serif';
+    wrap(ctx, tier[1], 540, 830, 900, 90);
+
+    ctx.fillStyle = '#d9cfff'; ctx.font = '50px "Noto Sans Gujarati", sans-serif';
+    wrap(ctx, tier[2], 540, 950, 860, 70);
+
+    ctx.fillStyle = '#9d90c4'; ctx.font = '42px "Noto Sans Gujarati", sans-serif';
+    ctx.fillText('તું પણ ચેક કર 👉 ' + location.host, 540, 1230);
+  }
+
+  function dl() {
+    var a = document.createElement('a');
+    a.download = 'my-aura.png';
+    a.href = $('cv').toDataURL('image/png');
+    a.click();
+  }
+
+  function wa() {
+    var txt = 'મારા Aura Points: ' + aura.toLocaleString('en-IN') + ' (' + tier[1] + ') 😎 તું પણ ચેક કર: ' + location.href;
+    $('cv').toBlob(function (blob) {
+      var f = new File([blob], 'aura.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        navigator.share({ files: [f], text: txt }).catch(function () {});
+      } else {
+        window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+      }
+    });
+  }
+
+  function again() {
+    $('s3').classList.add('hide'); $('s1').classList.remove('hide');
+    $('nm').value = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  $('nm').addEventListener('keydown', function (e) { if (e.key === 'Enter') start(); });
+</script>
+</body>
+</html>
